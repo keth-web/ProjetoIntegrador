@@ -7,16 +7,14 @@ const {
     exigirAdmin
 } = require('./funcoes');
 
-// ========================================
-// RESUMO DO MORADOR
-// ========================================
+
 
 router.get('/moradores/:cpf/resumo', async (req, res) => {
 
     try {
         const { cpf } = req.params;
 
-        // Buscar saldo e totais do morador
+        
         const [resultado] = await banco.query(
             `SELECT
                 m.cpf,
@@ -63,18 +61,14 @@ router.get('/moradores/:cpf/resumo', async (req, res) => {
     }
 });
 
-// ========================================
-// RELATÓRIOS ADMINISTRATIVOS
-// ========================================
+
 
 router.get('/relatorios', async (req, res) => {
 
     try {
         if (!(await exigirAdmin(req, res))) return;
 
-        // ------------------------------------
-        // MATERIAIS
-        // ------------------------------------
+        
 
         const [materiais] = await banco.query(
             `SELECT
@@ -93,9 +87,7 @@ router.get('/relatorios', async (req, res) => {
              ORDER BY m.tipo`
         );
 
-        // ------------------------------------
-        // ENTREGAS
-        // ------------------------------------
+        
 
         const [entregas] = await banco.query(
             `SELECT
@@ -104,9 +96,7 @@ router.get('/relatorios', async (req, res) => {
              FROM entrega`
         );
 
-        // ------------------------------------
-        // MORADORES
-        // ------------------------------------
+        -
 
         const [moradores] = await banco.query(
             `SELECT
@@ -130,25 +120,18 @@ router.get('/relatorios', async (req, res) => {
              LIMIT 10`
         );
 
-        // ------------------------------------
-        // PONTOS DE COLETA
-        // ------------------------------------
+
 
         const [pontosColeta] = await banco.query(
             'SELECT COUNT(*) AS total FROM ponto_coleta'
         );
 
-        // ------------------------------------
-        // RECOMPENSAS
-        // ------------------------------------
+        
 
         const [recompensas] = await banco.query(
             'SELECT COUNT(*) AS total FROM recompensa'
         );
 
-        // ------------------------------------
-        // RESGATES
-        // ------------------------------------
 
         const [resgates] = await banco.query(
             'SELECT COUNT(*) AS total FROM resgate'
