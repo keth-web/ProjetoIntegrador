@@ -3,9 +3,7 @@ const db = require('../../PWEB/BACK-END/conexao');
 
 class MaterialDAO {
 
-    // =============================================
-    // CADASTRAR
-    // =============================================
+
 
     cadastrar(material, callback) {
         try {
@@ -27,9 +25,7 @@ class MaterialDAO {
         ], callback);
     }
 
-    // =============================================
-    // LISTAR
-    // =============================================
+    
 
     listar(callback) {
         const sql = `
@@ -44,9 +40,7 @@ class MaterialDAO {
         db.query(sql, callback);
     }
 
-    // =============================================
-    // BUSCAR POR CÓDIGO
-    // =============================================
+
 
     buscarPorCodigo(cod_m, callback) {
         const sql = `
@@ -61,9 +55,7 @@ class MaterialDAO {
         db.query(sql, [cod_m], callback);
     }
 
-    // =============================================
-    // ATUALIZAR
-    // =============================================
+
 
     atualizar(material, callback) {
         try {
@@ -87,9 +79,7 @@ class MaterialDAO {
         ], callback);
     }
 
-    // =============================================
-    // EXCLUIR
-    // =============================================
+  
 
     excluir(cod_m, callback) {
         const sql = `
