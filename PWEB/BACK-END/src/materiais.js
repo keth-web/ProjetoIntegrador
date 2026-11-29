@@ -10,10 +10,6 @@ const {
 
 const Material = require('../../../POO/CoopRecicla/Material');
 
-// ========================================
-// LISTAR MATERIAIS
-// Moradores e administradores podem consultar
-// ========================================
 
 router.get('/materiais', async (req, res) => {
     try {
@@ -33,10 +29,7 @@ router.get('/materiais', async (req, res) => {
     }
 });
 
-// ========================================
-// CADASTRAR MATERIAL
-// Somente administradores podem cadastrar
-// ========================================
+
 
 router.post('/materiais', async (req, res) => {
     try {
@@ -91,8 +84,6 @@ router.post('/materiais', async (req, res) => {
     }
 });
 
-// ========================================
-// EXPORTAR ROTAS
-// ========================================
+
 
 module.exports = router;
