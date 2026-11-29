@@ -1,9 +1,6 @@
 
 const API_URL = "http://localhost:3000";
 
-// ========================================
-// DADOS DO USUÁRIO
-// ========================================
 
 const usuarioCPF = localStorage.getItem("usuario_cpf");
 const usuarioNome = localStorage.getItem("usuario_nome");
@@ -17,9 +14,7 @@ let entregas = [];
 let resgates = [];
 let carrinhoEntrega = [];
 
-// ========================================
-// FUNÇÕES AUXILIARES
-// ========================================
+
 
 function elemento(id) {
     return document.getElementById(id);
@@ -79,10 +74,6 @@ function parametroAdmin() {
         : "";
 }
 
-// ========================================
-// COMUNICAÇÃO COM A API
-// ========================================
-
 async function requisicaoAPI(endpoint, opcoes = {}) {
     const configuracao = {
         ...opcoes,
@@ -110,9 +101,7 @@ async function requisicaoAPI(endpoint, opcoes = {}) {
     return dados;
 }
 
-// ========================================
-// INICIALIZAÇÃO
-// ========================================
+
 
 document.addEventListener("DOMContentLoaded", async () => {
 
@@ -161,9 +150,6 @@ function configurarMenuAdmin() {
     }
 }
 
-// ========================================
-// CARREGAR DADOS
-// ========================================
 
 async function carregarTudo() {
     await Promise.all([
@@ -231,9 +217,6 @@ async function carregarRecompensas() {
     }
 }
 
-// ========================================
-// PREENCHER SELETORES E TABELAS
-// ========================================
 
 function preencherPontos() {
     const select = elemento("entPonto");
@@ -327,9 +310,7 @@ function preencherRecompensas() {
     });
 }
 
-// ========================================
-// ATUALIZAR INTERFACE
-// ========================================
+
 
 function atualizarInterface() {
     preencherPontos();
@@ -338,9 +319,6 @@ function atualizarInterface() {
     atualizarCarrinho();
 }
 
-// ========================================
-// NAVEGAÇÃO ENTRE ABAS
-// ========================================
 
 function mostrarAba(nomeAba, botao) {
     document.querySelectorAll(".aba").forEach(aba => {
@@ -368,9 +346,7 @@ function mostrarAba(nomeAba, botao) {
     }
 }
 
-// ========================================
-// RESUMO DO MORADOR
-// ========================================
+
 
 async function atualizarResumo() {
     try {
@@ -398,9 +374,7 @@ async function atualizarResumo() {
     }
 }
 
-// ========================================
-// CARRINHO DE ENTREGA
-// ========================================
+
 
 function adicionarItemCarrinho() {
     const codigoMaterial = valor("entMaterial");
@@ -479,9 +453,6 @@ function atualizarCarrinho() {
     }
 }
 
-// ========================================
-// REGISTRAR ENTREGA
-// ========================================
 
 async function salvarEntrega(event) {
     if (event) event.preventDefault();
@@ -538,9 +509,6 @@ async function salvarEntrega(event) {
     }
 }
 
-// ========================================
-// RESGATAR RECOMPENSA
-// ========================================
 
 async function realizarResgate(event) {
     if (event) event.preventDefault();
@@ -589,9 +557,6 @@ async function realizarResgate(event) {
     }
 }
 
-// ========================================
-// HISTÓRICO E EXTRATO
-// ========================================
 
 async function carregarHistorico() {
     try {
@@ -686,10 +651,6 @@ function preencherHistorico() {
     }
 }
 
-// ========================================
-// PERMISSÃO ADMINISTRATIVA
-// ========================================
-
 function verificarPermissaoAdmin() {
     if (!usuarioEhAdmin()) {
         mensagem("Apenas administradores podem realizar esta ação.");
@@ -699,9 +660,6 @@ function verificarPermissaoAdmin() {
     return true;
 }
 
-// ========================================
-// CADASTRAR PONTO DE COLETA
-// ========================================
 
 async function cadastrarPonto(event) {
     if (event) event.preventDefault();
@@ -742,9 +700,7 @@ async function cadastrarPonto(event) {
     }
 }
 
-// ========================================
-// CADASTRAR MATERIAL
-// ========================================
+
 
 async function cadastrarMaterial(event) {
     if (event) event.preventDefault();
@@ -784,10 +740,6 @@ async function cadastrarMaterial(event) {
         mensagem(erro.message);
     }
 }
-
-// ========================================
-// CADASTRAR RECOMPENSA
-// ========================================
 
 async function cadastrarRecompensa(event) {
     if (event) event.preventDefault();
@@ -833,9 +785,7 @@ async function cadastrarRecompensa(event) {
     }
 }
 
-// ========================================
-// SAIR DO SISTEMA
-// ========================================
+
 
 function sair() {
     const confirmar = confirm("Deseja realmente sair?");
