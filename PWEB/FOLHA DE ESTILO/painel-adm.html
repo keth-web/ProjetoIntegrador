@@ -63,7 +63,7 @@
 
 <main>
 
-  <!-- INDICADORES -->
+  
 
   <div class="grid-resumo">
 
@@ -85,7 +85,7 @@
   </div>
 
 
-  <!-- USUÁRIOS -->
+  
 
   <section id="sec-usuarios" class="aba ativa">
 
@@ -148,7 +148,7 @@
   </section>
 
 
-  <!-- PONTOS DE COLETA -->
+  
 
   <section id="sec-pontos" class="aba">
 
@@ -213,7 +213,7 @@
   </section>
 
 
-  <!-- RECOMPENSAS -->
+
 
   <section id="sec-recompensas" class="aba">
 
@@ -268,7 +268,7 @@
   </section>
 
 
-  <!-- RELATÓRIOS -->
+  
 
   <section id="sec-relatorios" class="aba">
 
@@ -335,9 +335,7 @@
 
 <script>
 
-  // =====================================
-  // CONFIGURAÇÕES E ACESSO
-  // =====================================
+  
 
   const API = 'http://localhost:3000';
 
@@ -350,9 +348,7 @@
   const recompensas = [];
 
 
-  // =====================================
-  // MENSAGENS
-  // =====================================
+  
 
   function escaparHTML(valor) {
     return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
@@ -365,9 +361,6 @@
   }
 
 
-  // =====================================
-  // CARREGAR USUÁRIOS DO MYSQL
-  // =====================================
 
   async function carregarUsuarios() {
 
@@ -435,9 +428,7 @@
   }
 
 
-  // =====================================
-  // INICIALIZAÇÃO
-  // =====================================
+  
 
   function iniciarPainel() {
 
@@ -450,9 +441,7 @@
   }
 
 
-  // =====================================
-  // NAVEGAÇÃO
-  // =====================================
+  
 
   function mostrarSecaoAdm(idSecao, botao) {
 
@@ -470,9 +459,7 @@
   }
 
 
-  // =====================================
-  // RENDERIZAR USUÁRIOS
-  // =====================================
+  
 
   function renderizarUsuarios() {
 
@@ -557,9 +544,7 @@
   }
 
 
-  // =====================================
-  // EDITAR MORADOR
-  // =====================================
+
 
   function editarMorador(cpf) {
 
@@ -589,9 +574,7 @@
   }
 
 
-  // =====================================
-  // PONTOS DE COLETA - MYSQL
-  // =====================================
+
 
   async function carregarPontos() {
 
@@ -764,9 +747,7 @@
   }
 
 
-  // =====================================
-  // RECOMPENSAS - MYSQL
-  // =====================================
+
 
   async function carregarRecompensas() {
 
@@ -987,9 +968,7 @@
   }
 
 
-  // =====================================
-  // SAIR
-  // =====================================
+  
 
   function sair() {
 
@@ -1002,9 +981,7 @@
   }
 
 
-  // =====================================
-  // VERIFICAR ACESSO E INICIAR
-  // =====================================
+
 
   if (perfil !== 'ADM' || !adminCpf) {
 
