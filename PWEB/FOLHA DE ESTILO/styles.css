@@ -35,7 +35,6 @@ body {
   min-height: 100vh;
 }
 
-/* ================= TOPBAR & NAVEGAÇÃO ================= */
 header {
   background: linear-gradient(135deg, var(--verde-profundo) 0%, var(--verde-escuro) 100%);
   color: var(--branco);
@@ -147,7 +146,7 @@ header {
   box-shadow: 0 4px 12px rgba(4, 81, 41, 0.2);
 }
 
-/* ================= CONTAINERS & CARDS ================= */
+
 main {
   max-width: 980px;
   margin: 28px auto;
@@ -196,7 +195,7 @@ h3 {
   margin: 24px 0 12px;
 }
 
-/* ================= DASHBOARD CARDS ================= */
+
 .grid-resumo {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -239,7 +238,6 @@ h3 {
   color: var(--verde-profundo);
 }
 
-/* ================= FORMULÁRIOS ================= */
 .grid-form {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -332,7 +330,7 @@ input:focus, select:focus {
   background-color: var(--verde-menta);
 }
 
-/* ================= TABELAS & BADGES ================= */
+
 .tabela-wrapper {
   overflow-x: auto;
   border: 1px solid var(--cinza-borda);
@@ -385,7 +383,7 @@ tr:hover td {
   color: #991B1B;
 }
 
-/* ================= TELA DE CADASTRO CENTRALIZADA ================= */
+
 body.auth-layout {
   display: flex;
   align-items: center;
