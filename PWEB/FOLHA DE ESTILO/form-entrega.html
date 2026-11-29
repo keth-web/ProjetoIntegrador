@@ -23,13 +23,13 @@
       <input type="hidden" id="modoEdicao" name="modoEdicao" value="novo">
 
       <div class="grid-form">
-        <!-- Campo 1: PK cod_entrega varchar(9) -->
+        
         <div class="campo">
           <label for="cod_entrega">Código da Entrega (cod_entrega) <span class="obrigatorio">*</span></label>
           <input type="text" id="cod_entrega" name="cod_entrega" maxlength="9" required placeholder="Ex: ENT000102">
         </div>
 
-        <!-- Campo 2: FK cpf (Morador) -->
+      
         <div class="campo">
           <label for="cpf">Morador (CPF) <span class="obrigatorio">*</span></label>
           <select id="cpf" name="cpf" required>
@@ -39,7 +39,7 @@
           </select>
         </div>
 
-        <!-- Campo 3: FK id (ponto_coleta) -->
+        
         <div class="campo full">
           <label for="id">Ponto de Coleta (ponto_coleta) <span class="obrigatorio">*</span></label>
           <select id="id" name="id" required>
@@ -49,14 +49,14 @@
           </select>
         </div>
 
-        <!-- Campo 4: data_a date -->
+        
         <div class="campo">
           <label for="data_a">Data da Entrega (data_a) <span class="obrigatorio">*</span></label>
           <input type="date" id="data_a" name="data_a" required
                  style="width:100%; padding:11px 14px; border:1.5px solid var(--cinza-borda); border-radius:var(--radius-md);">
         </div>
 
-        <!-- Campo 5: hora time -->
+      
         <div class="campo">
           <label for="hora">Hora da Entrega (hora) <span class="obrigatorio">*</span></label>
           <input type="time" id="hora" name="hora" required
@@ -64,7 +64,7 @@
         </div>
       </div>
 
-      <!-- Bloco N:N item_entrega (cod_m + kg > 0) -->
+      
       <div style="background: var(--verde-menta); padding: 16px; border-radius: var(--radius-md); margin: 12px 0 18px;">
         <label style="display: block; margin-bottom: 10px;">Itens da Entrega (item_entrega - N:N) <span class="obrigatorio">*</span></label>
         <div class="grid-form-3">
@@ -105,7 +105,7 @@
         </div>
       </div>
 
-      <!-- Campo 6: Campo de checagem obrigatório (checkbox) -->
+      
       <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 0.9rem;">
         <input type="checkbox" id="conferido" name="conferido" value="1" required style="width:18px; height:18px; accent-color: var(--verde-escuro);">
         <label for="conferido" style="font-weight: 500;">Pesagem conferida na balança do ponto de coleta <span class="obrigatorio">*</span></label>
@@ -126,7 +126,7 @@
     const itens = [];
     const params = new URLSearchParams(window.location.search);
 
-    // Preenche data e hora atuais por padrão
+    
     const agora = new Date();
     document.getElementById("data_a").value = agora.toISOString().split("T")[0];
     document.getElementById("hora").value = agora.toTimeString().slice(0, 5);
