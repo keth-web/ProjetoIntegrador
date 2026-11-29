@@ -6,9 +6,7 @@ const router = express.Router();
 
 const { banco } = require('./funcoes');
 
-// ========================================
-// REALIZAR RESGATE
-// ========================================
+
 
 router.post('/resgates', async (req, res) => {
 
@@ -30,13 +28,13 @@ router.post('/resgates', async (req, res) => {
             });
         }
 
-        // Pegar conexão individual do pool
+    
         conexao = await banco.getConnection();
 
         await conexao.beginTransaction();
         transacaoIniciada = true;
 
-        // Buscar morador
+        
         const [moradores] = await conexao.query(
             `SELECT cpf, pontos
              FROM Morador
@@ -49,7 +47,7 @@ router.post('/resgates', async (req, res) => {
             throw new Error('Morador não encontrado.');
         }
 
-        // Buscar recompensa
+        
         const [recompensas] = await conexao.query(
             `SELECT cod_recomp, catalogo, registro_pontos
              FROM recompensa
@@ -75,11 +73,11 @@ router.post('/resgates', async (req, res) => {
             );
         }
 
-        // Gerar código
+        
         const cod_resg =
             'R' + crypto.randomBytes(4).toString('hex').toUpperCase();
 
-        // Descontar pontos
+        
         await conexao.query(
             `UPDATE Morador
              SET pontos = pontos - ?
@@ -87,7 +85,7 @@ router.post('/resgates', async (req, res) => {
             [custo, cpf]
         );
 
-        // Registrar resgate
+        
         await conexao.query(
             `INSERT INTO resgate
              (cod_recomp, cpf, cod_resg, data_resg)
@@ -95,7 +93,7 @@ router.post('/resgates', async (req, res) => {
             [cod_recomp, cpf, cod_resg]
         );
 
-        // Confirmar
+        
         await conexao.commit();
         transacaoIniciada = false;
 
@@ -131,9 +129,6 @@ router.post('/resgates', async (req, res) => {
     }
 });
 
-// ========================================
-// HISTÓRICO DE RESGATES
-// ========================================
 
 router.get('/moradores/:cpf/resgates', async (req, res) => {
 
