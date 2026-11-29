@@ -102,7 +102,7 @@
         const senha = document.getElementById("snh");
         const olho = document.getElementById("olho");
 
-        // Mostrar ou ocultar senha
+        
         function alternarVisibilidadeSenha() {
 
             const mostrar = senha.type === "password";
@@ -127,7 +127,7 @@
 
         });
 
-        // Realizar login
+    
         formLogin.addEventListener("submit", async function(event) {
 
             event.preventDefault();
@@ -165,13 +165,13 @@
                     return;
                 }
 
-                // Salvar informações do usuário
+                
                 localStorage.setItem("usuario_email", dados.email);
                 localStorage.setItem("usuario_nome", dados.nome);
                 localStorage.setItem("usuario_perfil", dados.perfil);
                 localStorage.setItem("usuario_cpf", dados.cpf);
 
-                // Redirecionar conforme o perfil
+                
                 if (dados.perfil === "ADM") {
                     window.location.href = "painel-adm.html";
                 } else {
