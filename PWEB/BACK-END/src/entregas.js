@@ -14,17 +14,13 @@ const {
     exigirAdmin
 } = require('./funcoes');
 
-// ========================================
-// GERAR CÓDIGOS
-// ========================================
+
 
 function gerarCodigo(prefixo) {
     return prefixo + crypto.randomBytes(4).toString('hex').toUpperCase();
 }
 
-// ========================================
-// LISTAR ITENS DE ENTREGA - ADMIN
-// ========================================
+
 
 router.get('/itens-entrega', async (req, res) => {
     try {
@@ -46,9 +42,7 @@ router.get('/itens-entrega', async (req, res) => {
     }
 });
 
-// ========================================
-// LISTAR RESGATES - ADMIN
-// ========================================
+
 
 router.get('/resgates', async (req, res) => {
     try {
@@ -70,9 +64,7 @@ router.get('/resgates', async (req, res) => {
     }
 });
 
-// ========================================
-// CADASTRAR ENTREGA
-// ========================================
+
 
 router.post('/entregas', async (req, res) => {
 
@@ -83,9 +75,7 @@ router.post('/entregas', async (req, res) => {
 
         const { cpf, id, data, itens } = req.body;
 
-        // ------------------------------------
-        // VALIDAR DADOS RECEBIDOS
-        // ------------------------------------
+        
 
         if (!cpf || String(cpf).length !== 11) {
             return res.status(400).json({
@@ -123,18 +113,14 @@ router.post('/entregas', async (req, res) => {
             }
         }
 
-        // ------------------------------------
-        // PEGAR CONEXÃO INDIVIDUAL DO POOL
-        // ------------------------------------
+        
 
         conexao = await banco.getConnection();
 
         await conexao.beginTransaction();
         transacaoIniciada = true;
 
-        // ------------------------------------
-        // VERIFICAR MORADOR
-        // ------------------------------------
+        
 
         const [moradores] = await conexao.query(
             `SELECT cpf, pontos
@@ -148,9 +134,7 @@ router.post('/entregas', async (req, res) => {
             throw new Error('Morador não encontrado.');
         }
 
-        // ------------------------------------
-        // VERIFICAR PONTO DE COLETA
-        // ------------------------------------
+        
 
         const [pontos] = await conexao.query(
             `SELECT id
@@ -163,9 +147,7 @@ router.post('/entregas', async (req, res) => {
             throw new Error('Ponto de coleta não encontrado.');
         }
 
-        // ------------------------------------
-        // VALIDAR MATERIAIS E CALCULAR PONTOS
-        // ------------------------------------
+        
 
         let totalPontos = 0;
         const materiaisValidados = [];
@@ -199,9 +181,6 @@ router.post('/entregas', async (req, res) => {
 
         totalPontos = Math.round(totalPontos);
 
-        // ------------------------------------
-        // GERAR DATA E HORA
-        // ------------------------------------
 
         const agora = new Date();
 
@@ -211,9 +190,7 @@ router.post('/entregas', async (req, res) => {
             String(agora.getSeconds()).padStart(2, '0')
         ].join(':');
 
-        // ------------------------------------
-        // CADASTRAR ENTREGA
-        // ------------------------------------
+        
 
         const codEntrega = gerarCodigo('E');
 
@@ -242,9 +219,7 @@ router.post('/entregas', async (req, res) => {
             ]
         );
 
-        // ------------------------------------
-        // CADASTRAR ITENS DA ENTREGA
-        // ------------------------------------
+        
 
         for (const item of materiaisValidados) {
 
@@ -272,9 +247,7 @@ router.post('/entregas', async (req, res) => {
             );
         }
 
-        // ------------------------------------
-        // ATUALIZAR PONTOS DO MORADOR
-        // ------------------------------------
+        
 
         await conexao.query(
             `UPDATE Morador
@@ -282,10 +255,6 @@ router.post('/entregas', async (req, res) => {
              WHERE cpf = ?`,
             [totalPontos, cpf]
         );
-
-        // ------------------------------------
-        // CONFIRMAR TRANSAÇÃO
-        // ------------------------------------
 
         await conexao.commit();
         transacaoIniciada = false;
@@ -320,9 +289,6 @@ router.post('/entregas', async (req, res) => {
     }
 });
 
-// ========================================
-// HISTÓRICO DE ENTREGAS DO MORADOR
-// ========================================
 
 router.get('/moradores/:cpf/entregas', async (req, res) => {
     try {
