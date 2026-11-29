@@ -23,25 +23,25 @@
       <input type="hidden" id="modoEdicao" name="modoEdicao" value="novo">
 
       <div class="grid-form">
-        <!-- Campo 1: PK cod_m varchar(9) -->
+        
         <div class="campo">
           <label for="cod_m">Código do Material (cod_m) <span class="obrigatorio">*</span></label>
           <input type="text" id="cod_m" name="cod_m" maxlength="9" required placeholder="Ex: MAT003">
         </div>
 
-        <!-- Campo 2: tipo varchar(3) -->
+        
         <div class="campo">
           <label for="tipo">Sigla / Tipo (até 3 letras) <span class="obrigatorio">*</span></label>
           <input type="text" id="tipo" name="tipo" maxlength="3" minlength="2" required placeholder="Ex: PAP, VID, ALU" style="text-transform: uppercase;">
         </div>
 
-        <!-- Campo 3: ponto_kg int -->
+        
         <div class="campo">
           <label for="ponto_kg">Pontos por Kg (ponto_kg) <span class="obrigatorio">*</span></label>
           <input type="number" id="ponto_kg" name="ponto_kg" min="1" step="1" required placeholder="Ex: 50">
         </div>
 
-        <!-- Campo 4: Campo de seleção obrigatório (<select>) -->
+        
         <div class="campo">
           <label for="categoria">Categoria de Triagem <span class="obrigatorio">*</span></label>
           <select id="categoria" name="categoria" required>
@@ -54,14 +54,14 @@
           </select>
         </div>
 
-        <!-- Campo 5: Descrição complementar -->
+      
         <div class="campo full">
           <label for="descricao">Observações de Coleta <span class="obrigatorio">*</span></label>
           <input type="text" id="descricao" name="descricao" maxlength="80" required placeholder="Ex: Entregar limpo e sem resíduos orgânicos">
         </div>
       </div>
 
-      <!-- Campo 6: Campo de checagem obrigatório (checkbox - regra de material desativado do Tema 7) -->
+      
       <div style="display: flex; align-items: center; gap: 10px; margin: 14px 0 22px; font-size: 0.9rem;">
         <input type="checkbox" id="ativo" name="ativo" value="1" checked style="width:18px; height:18px; accent-color: var(--verde-escuro);">
         <label for="ativo" style="font-weight: 500;">Material ativo (aceita novas entregas nos pontos de coleta)</label>
