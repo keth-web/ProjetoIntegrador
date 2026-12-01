@@ -28,6 +28,19 @@ class ResgateDAO {
     listarPorMorador(cpf, callback) {
         db.query('SELECT * FROM resgate WHERE cpf = ?', [cpf], callback);
     }
+    relatorioResgates(callback) {
+    const sql = `
+        SELECT
+            cod_recomp,
+            COUNT(*) AS total_resgates,
+            COUNT(DISTINCT cpf) AS total_moradores
+        FROM Resgate
+        GROUP BY cod_recomp
+        ORDER BY total_resgates DESC
+    `;
+
+    db.query(sql, callback);
+}
 
     atualizar(resgate, callback) {
         try { resgate.validar(); } catch (erro) { return callback(erro); }
