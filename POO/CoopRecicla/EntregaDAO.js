@@ -31,6 +31,20 @@ class EntregaDAO {
         db.query(sql, callback);
     }
 
+    relatorioEntregas(callback) {
+    const sql = `
+        SELECT
+            cpf,
+            COUNT(*) AS total_entregas,
+            SUM(total_pontos) AS pontos_acumulados
+        FROM Entrega
+        GROUP BY cpf
+        ORDER BY total_entregas DESC
+    `;
+
+    db.query(sql, callback);
+}
+
     buscarPorCodigo(cod_entrega, callback) {
         const sql = `
             SELECT * FROM entrega
