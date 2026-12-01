@@ -18,7 +18,7 @@ class Resgate {
     validar() {
         if (!this.cod_recomp || this.cod_recomp.length > 9)
             throw new Error('Código da recompensa inválido.');
-        if (!this.#cpf || this.cpf.#length !== 11)
+        if (!this.#cpf || this.#cpf.length !== 11)
             throw new Error('CPF deve possuir 11 caracteres.');
         if (!this.cod_resg || this.cod_resg.length > 9)
             throw new Error('Código do resgate inválido.');
