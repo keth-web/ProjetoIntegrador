@@ -79,7 +79,21 @@ class RecompensaDAO {
         ], callback);
     }
 
-    
+    relatorioRecompensas(callback) {
+    const sql = `
+        SELECT
+            recompensa.cod_recomp,
+            recompensa.catalogo,
+            COUNT(resgate.cod_resg) AS total_resgates
+        FROM recompensa
+        LEFT JOIN resgate
+            ON recompensa.cod_recomp = resgate.cod_recomp
+        GROUP BY recompensa.cod_recomp, recompensa.catalogo
+        ORDER BY total_resgates DESC
+    `;
+
+    db.query(sql, callback);
+    }
     excluir(cod_recomp, callback) {
         const sql = `
             DELETE FROM recompensa
