@@ -134,23 +134,27 @@ router.post('/login', async (req, res) => {
                 mensagem: 'E-mail ou senha incorretos.'
             });
         }
+let perfil = '';
 
-        let perfil = '';
+if (
+    usuario.status_adm !== null &&
+    Number(usuario.status_adm) === 1
+) {
+    perfil = 'ADM';
 
-        if (
-            usuario.status_adm !== null &&
-            Number(usuario.status_adm) === 1
-        ) {
-            perfil = 'ADM';
+} else if (usuario.cpf_morador) {
+    perfil = 'MORADOR';
 
-        } else if (usuario.cpf_morador) {
-            perfil = 'MORADOR';
+} else {
+    return res.status(403).json({
+        mensagem: 'Usuário sem perfil ativo.'
+    });
+}
 
-        } else {
-            return res.status(403).json({
-                mensagem: 'Usuário sem perfil ativo.'
-            });
-        }
+const token = gerarToken({
+    cpf: usuario.cpf,
+    perfil
+});
 
         return res.json({
             mensagem: 'Login realizado com sucesso!',
