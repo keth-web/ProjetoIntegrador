@@ -96,7 +96,7 @@ router.get('/relatorios', async (req, res) => {
              FROM entrega`
         );
 
-        -
+        
 
         const [moradores] = await banco.query(
             `SELECT
